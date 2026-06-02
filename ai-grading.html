@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Digital Grading — Funkymon</title>
+<meta name="description" content="Estimate the PSA / CGC grade of your Pokémon card with Funkymon AI Digital Grading. €9.99/month or free with €100+ spend.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Pacifico&family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/funkymon.css">
+<link rel="icon" type="image/png" href="public/logo/funkymon-logo.png">
+</head>
+<body data-page="grading">
+
+<div data-funkymon-shell></div>
+
+<section class="pagehero">
+  <div class="container">
+    <div class="pagehero__inner">
+      <span class="pagehero__eyebrow" data-i18n="grading.eyebrow">AI Digital Grading</span>
+      <h1 class="pagehero__title" data-i18n="grading.title">Estimate the grade before you send it in</h1>
+      <p class="pagehero__lead" data-i18n="grading.lead">Upload front and back of your card and our AI returns an estimated grade in seconds. Centering, surface, corners, edges — broken down clearly. Then decide whether grading at PSA, CGC or TAG is worth it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:3rem;">
+  <div class="container">
+
+    <header class="section__head" style="margin-bottom:1.25rem;">
+      <div>
+        <p class="section__eyebrow" data-i18n="grading.demo.eyebrow">Grade your card</p>
+        <h2 class="section__title" data-i18n="grading.demo.title">AI Digital Grading</h2>
+      </div>
+      <p style="color: var(--c-muted); margin: 0;" data-i18n="grading.demo.body">Upload front and back to get an instant grade estimate. Subscribers grade unlimited cards.</p>
+    </header>
+
+    <div class="grading-card" data-ai-grading>
+
+      <div class="grading-uploads">
+        <label class="upload-tile" data-grading-upload="front">
+          <span class="upload-tile__inner" style="display:flex; flex-direction:column; align-items:center;">
+            <span class="upload-tile__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </span>
+            <span class="upload-tile__label" data-i18n="grading.upload.front">Upload front</span>
+            <span class="upload-tile__hint" data-i18n="grading.upload.hint">Square crop · good lighting · no glare</span>
+          </span>
+          <span data-grading-preview="front" style="position:absolute; inset:0; display:contents;"></span>
+          <input type="file" accept="image/*" data-grading-file="front">
+        </label>
+
+        <label class="upload-tile" data-grading-upload="back">
+          <span class="upload-tile__inner" style="display:flex; flex-direction:column; align-items:center;">
+            <span class="upload-tile__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </span>
+            <span class="upload-tile__label" data-i18n="grading.upload.back">Upload back</span>
+            <span class="upload-tile__hint" data-i18n="grading.upload.hint">Square crop · good lighting · no glare</span>
+          </span>
+          <span data-grading-preview="back" style="position:absolute; inset:0; display:contents;"></span>
+          <input type="file" accept="image/*" data-grading-file="back">
+        </label>
+      </div>
+
+      <div class="grading-actions">
+        <button type="button" class="btn btn--accent btn--lg" data-grading-analyze disabled data-i18n="grading.analyze">Analyse card</button>
+        <button type="button" class="btn btn--ghost" data-grading-reset data-i18n="grading.reset">Reset</button>
+        <span class="grading-hint" data-grading-hint data-i18n="grading.hint">Upload front and back to start</span>
+      </div>
+
+      <!-- Progress -->
+      <div class="grading-progress" data-grading-progress hidden>
+        <div class="grading-progress__bar">
+          <div class="grading-progress__fill" data-grading-bar></div>
+        </div>
+        <div class="grading-progress__status" data-grading-status data-i18n="grading.progress.upload">Reading images…</div>
+      </div>
+
+      <!-- Result -->
+      <div class="grading-result" data-grading-result hidden>
+        <div class="grading-result__head">
+          <div class="grading-overall">
+            <span class="grading-overall__number" data-grading-score="overall">—</span>
+            <span class="grading-overall__label" data-i18n="grading.result.overall">Estimated grade</span>
+          </div>
+          <div>
+            <p class="grading-result__bucket" data-i18n="grading.result.bucket">Likely PSA bucket</p>
+            <h3 class="grading-result__bucket-name" data-grading-overall-grade>—</h3>
+            <div class="grading-result__confidence">
+              <span data-i18n="grading.result.confidence">Confidence</span>
+              <strong data-grading-confidence>—</strong>
+            </div>
+            <p class="grading-result__bucket-note" data-i18n="grading.result.note">Send this card to PSA / CGC / TAG and we estimate a grade in this range.</p>
+          </div>
+        </div>
+
+        <div class="grading-criteria">
+          <div class="grading-criterion">
+            <div class="grading-criterion__head">
+              <span class="grading-criterion__label" data-i18n="grading.criterion.centering">Centering</span>
+              <span class="grading-criterion__score" data-grading-score="centering">—</span>
+            </div>
+            <div class="grading-criterion__bar"><div class="grading-criterion__fill" data-grading-bar-value="centering"></div></div>
+            <p class="grading-criterion__note" data-grading-note="centering">—</p>
+          </div>
+          <div class="grading-criterion">
+            <div class="grading-criterion__head">
+              <span class="grading-criterion__label" data-i18n="grading.criterion.surface">Surface</span>
+              <span class="grading-criterion__score" data-grading-score="surface">—</span>
+            </div>
+            <div class="grading-criterion__bar"><div class="grading-criterion__fill" data-grading-bar-value="surface"></div></div>
+            <p class="grading-criterion__note" data-grading-note="surface">—</p>
+          </div>
+          <div class="grading-criterion">
+            <div class="grading-criterion__head">
+              <span class="grading-criterion__label" data-i18n="grading.criterion.corners">Corners</span>
+              <span class="grading-criterion__score" data-grading-score="corners">—</span>
+            </div>
+            <div class="grading-criterion__bar"><div class="grading-criterion__fill" data-grading-bar-value="corners"></div></div>
+            <p class="grading-criterion__note" data-grading-note="corners">—</p>
+          </div>
+          <div class="grading-criterion">
+            <div class="grading-criterion__head">
+              <span class="grading-criterion__label" data-i18n="grading.criterion.edges">Edges</span>
+              <span class="grading-criterion__score" data-grading-score="edges">—</span>
+            </div>
+            <div class="grading-criterion__bar"><div class="grading-criterion__fill" data-grading-bar-value="edges"></div></div>
+            <p class="grading-criterion__note" data-grading-note="edges">—</p>
+          </div>
+        </div>
+
+        <div class="grading-thumbs" data-grading-thumbs></div>
+
+        <div class="grading-disclaimer" data-i18n="grading.disclaimer">AI Digital Grading is an estimate based on photos and is not a guaranteed grade. Final grades are determined by professional digital grading services.</div>
+
+        <div class="grading-result__actions">
+          <button type="button" class="btn--ghost-danger" data-grading-discard data-i18n="grading.action.delete">Delete</button>
+          <button type="button" class="btn btn--ghost" data-grading-save-new data-i18n="grading.action.save-new">Save & grade another card</button>
+          <button type="button" class="btn btn--accent" data-grading-save data-i18n="grading.action.save">Save to collection</button>
+        </div>
+      </div>
+
+      <!-- Lock overlay (shown when user has no AI grading access) -->
+      <div class="grading-lock" data-grading-lock hidden>
+        <div class="grading-lock__panel" data-grading-plan-text data-state="logged-out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <h3 data-i18n="grading.lock.title">AI Digital Grading is locked</h3>
+          <div class="grading-lock__logged-out">
+            <p data-i18n="grading.lock.body.logged-out">Sign in or create a free account to subscribe to AI Digital Grading.</p>
+            <div style="display:flex; gap:.5rem; justify-content:center; flex-wrap:wrap;">
+              <a href="login.html" class="btn btn--accent" data-i18n="grading.lock.login">Log in</a>
+              <a href="signup.html" class="btn btn--ghost" data-i18n="grading.lock.signup">Create account</a>
+            </div>
+          </div>
+          <div class="grading-lock__logged-in">
+            <p data-i18n="grading.lock.body.needs-plan">You need an active AI Digital Grading plan. Subscribe for €9.99/month or spend €100+ on the site for 30 days free.</p>
+            <button type="button" class="btn btn--accent" onclick="(function(){ if(!window.FunkymonAuth) return; var r = window.FunkymonAuth.subscribeToGrading(); if(r.ok){ location.reload(); } else { alert('Please log in first.'); } })()" data-i18n="grading.lock.subscribe">Subscribe €9.99/mo</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Your collection (saved graded cards) -->
+    <section class="collection-section">
+      <header class="collection-section__head">
+        <div>
+          <p class="section__eyebrow" data-i18n="collection.eyebrow">Your collection</p>
+          <h2 class="section__title" data-i18n="collection.title">Cards you have graded</h2>
+        </div>
+        <button type="button" class="cart-page__clear" data-collection-clear data-i18n="collection.clear" hidden>Clear collection</button>
+      </header>
+      <div class="collection-empty" data-collection-empty>
+        <strong data-i18n="collection.empty.title">Nothing in your collection yet</strong>
+        <span data-i18n="collection.empty.body">Grade a card above and save it — it will show up here with its grade.</span>
+      </div>
+      <div class="collection-grid" data-collection-grid hidden></div>
+    </section>
+
+    <!-- Floating save/remove toast -->
+    <div class="grading-toast" data-grading-toast></div>
+
+    <!-- Pricing -->
+    <header class="section__head" style="margin-top: 3rem;">
+      <div>
+        <p class="section__eyebrow" data-i18n="grading.pricing.eyebrow">Pricing</p>
+        <h2 class="section__title" data-i18n="grading.pricing.title">Pick how you grade</h2>
+      </div>
+    </header>
+
+    <div class="pricing">
+
+      <article class="price-card">
+        <h3 data-i18n="grading.pricing.free.title">Try it free</h3>
+        <p class="price-card__sub" data-i18n="grading.pricing.free.sub">1 card per visit</p>
+        <div class="price-card__price" data-i18n="grading.pricing.free.price">€0</div>
+        <div class="price-card__price-sub" data-i18n="grading.pricing.free.price-sub">No account needed</div>
+        <ul class="price-card__features">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="grading.pricing.free.li1">1 estimate per session</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="grading.pricing.free.li2">Per-criterion breakdown</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="grading.pricing.free.li3">No saved history</span></li>
+        </ul>
+        <a href="#" class="btn btn--ghost" onclick="event.preventDefault(); document.querySelector('[data-ai-grading]').scrollIntoView({behavior:'smooth'});" data-i18n="grading.pricing.free.cta">Try the demo</a>
+      </article>
+
+      <article class="price-card price-card--featured" data-feature-label="Most chosen">
+        <h3 data-i18n="grading.pricing.paid.title">AI Digital Grading Pro</h3>
+        <p class="price-card__sub" data-i18n="grading.pricing.paid.sub">Unlimited grading</p>
+        <div class="price-card__price" data-i18n="grading.pricing.paid.price">€9.99</div>
+        <div class="price-card__price-sub" data-i18n="grading.pricing.paid.price-sub">per month · cancel anytime</div>
+        <ul class="price-card__features">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="grading.pricing.paid.li1">Unlimited cards</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="grading.pricing.paid.li2">Saved history & comparisons</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="grading.pricing.paid.li3">Priority processing</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="grading.pricing.paid.li4">Pre-grading checklist before PSA submission</span></li>
+        </ul>
+        <button type="button" class="btn btn--accent" onclick="(function(){ if(!window.FunkymonAuth) return; var u = window.FunkymonAuth.getUser(); if(!u){ window.location.href='login.html'; return; } var r = window.FunkymonAuth.subscribeToGrading(); if(r.ok){ alert('You are subscribed!'); location.reload(); } })()" data-i18n="grading.pricing.paid.cta">Subscribe</button>
+      </article>
+
+      <article class="price-card">
+        <h3 data-i18n="grading.pricing.spend.title">Free with €100+ spend</h3>
+        <p class="price-card__sub" data-i18n="grading.pricing.spend.sub">Auto-unlocked for big buyers</p>
+        <div class="price-card__price" data-i18n="grading.pricing.spend.price">€0</div>
+        <div class="price-card__price-sub" data-i18n="grading.pricing.spend.price-sub">for 30 days · auto-applied</div>
+        <ul class="price-card__features">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="grading.pricing.spend.li1">Spend €100 or more on Funkymon</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="grading.pricing.spend.li2">Same features as AI Digital Grading Pro</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="grading.pricing.spend.li3">Renews each time you spend €100 in a month</span></li>
+        </ul>
+        <a href="pokemon-sealed.html" class="btn btn--ghost" data-i18n="grading.pricing.spend.cta">Shop now</a>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+<script src="assets/js/auth.js" defer></script>
+<script src="assets/js/layout.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/ai-grading.js" defer></script>
+</body>
+</html>

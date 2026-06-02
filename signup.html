@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create account — Funkymon</title>
+<meta name="description" content="Create your Funkymon account.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Pacifico&family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/funkymon.css">
+<link rel="icon" type="image/png" href="public/logo/funkymon-logo.png">
+</head>
+<body>
+
+<div data-funkymon-shell></div>
+
+<main class="container">
+  <div class="auth-shell">
+
+    <aside class="auth-shell__aside">
+      <a href="index.html" class="logo logo--xxl" style="align-self: center; margin-bottom: 1.5rem;" aria-label="Funkymon"><img src="public/logo/funkymon-logo.png" alt="Funkymon"></a>
+      <h2 data-i18n="auth.aside.title">Welcome to Funkymon</h2>
+      <p data-i18n="auth.aside.body">Your account unlocks order history, wishlist, the AI Digital Grading tool, and progress toward the free 30-day grading trial.</p>
+      <ul>
+        <li data-i18n="auth.aside.li1">Free 30 days AI Digital Grading after €100+ spend</li>
+        <li data-i18n="auth.aside.li2">Track orders and returns in one place</li>
+        <li data-i18n="auth.aside.li3">Early access to drops and mystery boxes</li>
+      </ul>
+    </aside>
+
+    <section class="auth-shell__form">
+      <p class="section__eyebrow" data-i18n="signup.eyebrow">Create account</p>
+      <h1 data-i18n="signup.title">Create your Funkymon account</h1>
+
+      <div class="auth-error" data-auth-error></div>
+
+      <form id="signupForm" autocomplete="on">
+        <label class="field">
+          <span class="field__label" data-i18n="signup.field.name">Your name</span>
+          <input type="text" name="name" required autocomplete="name">
+        </label>
+        <label class="field">
+          <span class="field__label" data-i18n="signup.field.email">Email</span>
+          <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+        </label>
+        <label class="field">
+          <span class="field__label" data-i18n="signup.field.password">Password (min. 6 characters)</span>
+          <input type="password" name="password" required minlength="6" autocomplete="new-password">
+        </label>
+        <button type="submit" class="btn btn--accent btn--lg" data-i18n="signup.cta">Create account</button>
+      </form>
+
+      <p class="auth-meta">
+        <span data-i18n="signup.has-account">Already a member?</span>
+        &nbsp;<a href="login.html" data-i18n="signup.login-link">Sign in</a>
+      </p>
+    </section>
+
+  </div>
+</main>
+
+<script src="assets/js/auth.js" defer></script>
+<script src="assets/js/layout.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script defer>
+  document.addEventListener('DOMContentLoaded', function () {
+    var form = document.getElementById('signupForm');
+    var errorBox = document.querySelector('[data-auth-error]');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      errorBox.classList.remove('is-visible');
+      var data = new FormData(form);
+      var res = window.FunkymonAuth.signup(
+        data.get('name'),
+        data.get('email'),
+        data.get('password')
+      );
+      if (res.ok) {
+        window.location.href = 'account.html';
+      } else {
+        var lang = window.FunkymonI18n ? window.FunkymonI18n.getLang() : 'en';
+        var map = { en: {
+          'missing-fields': 'Please fill in all fields.',
+          'weak-password': 'Password must be at least 6 characters.',
+          'exists': 'An account with that email already exists.',
+          'owner-reserved': 'That email is reserved for the Funkymon owner.'
+        }, nl: {
+          'missing-fields': 'Vul alle velden in.',
+          'weak-password': 'Wachtwoord moet minstens 6 tekens lang zijn.',
+          'exists': 'Er bestaat al een account met dit e-mailadres.',
+          'owner-reserved': 'Dit e-mailadres is gereserveerd voor de Funkymon-eigenaar.'
+        }};
+        errorBox.textContent = (map[lang] && map[lang][res.error]) || map.en[res.error] || 'Signup failed';
+        errorBox.classList.add('is-visible');
+      }
+    });
+  });
+</script>
+</body>
+</html>

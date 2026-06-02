@@ -1,0 +1,9 @@
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Internal planning docs — not for the public repo
+docs/
+
+# Third-party Shopify reference theme — not part of the live site
+reference-theme/

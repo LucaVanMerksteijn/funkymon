@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your account — Funkymon</title>
+<meta name="description" content="Funkymon account dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Pacifico&family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/funkymon.css">
+<link rel="icon" type="image/png" href="public/logo/funkymon-logo.png">
+</head>
+<body data-page="account">
+
+<div data-funkymon-shell></div>
+
+<main class="container">
+  <!-- Logged out state -->
+  <div id="loggedOut" hidden>
+    <div class="auth-shell" style="max-width:760px;">
+      <section class="auth-shell__form" style="grid-column: 1 / -1; text-align:center;">
+        <h1 data-i18n="account.logged-out.title">You are not signed in</h1>
+        <p style="color: var(--c-muted); margin-bottom: 1.5rem;" data-i18n="account.logged-out.body">Sign in to see your account.</p>
+        <div style="display:flex; gap:.75rem; justify-content:center; flex-wrap:wrap;">
+          <a href="login.html" class="btn btn--accent" data-i18n="login.cta">Sign in</a>
+          <a href="signup.html" class="btn btn--ghost" data-i18n="signup.cta">Create account</a>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Logged in state -->
+  <div id="loggedIn" hidden>
+    <div class="account-shell">
+
+      <!-- Sidebar -->
+      <aside class="account-sidebar">
+        <div class="account-sidebar__avatar" data-account-avatar>—</div>
+        <p class="account-sidebar__name" data-account-name>—</p>
+        <p class="account-sidebar__email" data-account-email>—</p>
+        <span class="account-sidebar__badge" data-account-badge>
+          <span data-i18n="account.badge.member">Member</span>
+        </span>
+
+        <ul class="account-sidebar__nav">
+          <li><a href="account.html" data-i18n="account.nav.dashboard">Dashboard</a></li>
+          <li><a href="ai-grading.html" data-i18n="account.nav.grading">AI Digital Grading</a></li>
+          <li><a href="#" data-i18n="account.nav.orders">Orders</a></li>
+          <li><a href="#" data-i18n="account.nav.wishlist">Wishlist</a></li>
+          <li><a href="#" data-account-logout data-i18n="account.nav.logout">Log out</a></li>
+        </ul>
+      </aside>
+
+      <!-- Main -->
+      <div class="account-main">
+
+        <div class="account-card">
+          <h3 data-i18n="account.section.profile">Profile</h3>
+          <div class="account-stat">
+            <span data-i18n="account.profile.name">Name</span>
+            <strong data-account-stat-name>—</strong>
+          </div>
+          <div class="account-stat">
+            <span data-i18n="account.profile.email">Email</span>
+            <strong data-account-stat-email>—</strong>
+          </div>
+          <div class="account-stat">
+            <span data-i18n="account.profile.member">Member since</span>
+            <strong data-account-stat-since>—</strong>
+          </div>
+        </div>
+
+        <div class="account-card">
+          <h3 data-i18n="account.section.grading">AI Digital Grading status</h3>
+          <div style="margin-bottom: 1rem;">
+            <span class="grading-status" data-account-grading-status>
+              <span data-i18n="account.grading.inactive">Inactive</span>
+            </span>
+          </div>
+          <p data-account-grading-plan style="margin:0 0 1rem;">—</p>
+          <p data-account-grading-renews style="margin:0 0 1rem; color: var(--c-muted); font-size:.85rem;"></p>
+          <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
+            <a href="ai-grading.html" class="btn btn--accent" data-i18n="account.grading.cta">Open AI Digital Grading</a>
+            <button type="button" class="btn btn--ghost" data-account-subscribe data-i18n="account.grading.subscribe">Subscribe €9.99/mo</button>
+          </div>
+        </div>
+
+        <div class="account-card">
+          <h3 data-i18n="account.section.spend">Loyalty & spend</h3>
+          <p data-i18n="account.spend.progress">Spend €100 to unlock 30 days of free AI Digital Grading</p>
+          <div class="account-stat">
+            <span data-i18n="account.spend.total">Total spent</span>
+            <strong data-account-spend>€0,00</strong>
+          </div>
+          <div class="account-stat">
+            <span data-i18n="account.spend.threshold">Threshold for free AI Digital Grading</span>
+            <strong>€100,00</strong>
+          </div>
+          <div style="height: 10px; background: rgba(139,127,201,.15); border-radius: 999px; overflow: hidden; margin: .75rem 0 1rem;">
+            <div data-account-spend-bar style="height:100%; background: linear-gradient(90deg, var(--c-primary) 0%, var(--c-accent) 100%); width: 0%; transition: width .4s ease;"></div>
+          </div>
+          <button type="button" class="btn btn--ghost" data-account-simulate data-i18n="account.spend.fake">Simulate a €25 purchase (demo)</button>
+        </div>
+
+        <div class="account-card">
+          <h3 data-i18n="account.section.orders">Orders</h3>
+          <div class="empty-state">
+            <strong>—</strong>
+            <span data-i18n="account.orders.empty">You have no orders yet. Pick something up — your first order also counts toward the AI Digital Grading reward.</span>
+          </div>
+        </div>
+
+        <div class="account-card">
+          <h3 data-i18n="account.section.wishlist">Wishlist</h3>
+          <div class="empty-state">
+            <strong>—</strong>
+            <span data-i18n="account.wishlist.empty">No items in your wishlist yet.</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<script src="assets/js/auth.js" defer></script>
+<script src="assets/js/layout.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script defer>
+  document.addEventListener('DOMContentLoaded', function () {
+    function lang() { return window.FunkymonI18n ? window.FunkymonI18n.getLang() : 'en'; }
+
+    function reRunI18n() {
+      if (window.FunkymonI18n) window.FunkymonI18n.setLang(lang());
+    }
+
+    function render() {
+      var loggedOut = document.getElementById('loggedOut');
+      var loggedIn = document.getElementById('loggedIn');
+      var user = window.FunkymonAuth ? window.FunkymonAuth.getUser() : null;
+
+      if (!user) {
+        loggedOut.hidden = false;
+        loggedIn.hidden = true;
+        return;
+      }
+      loggedOut.hidden = true;
+      loggedIn.hidden = false;
+
+      // Avatar + name
+      var initials = (user.name || user.email || '?').trim().slice(0, 2).toUpperCase();
+      var avatar = document.querySelector('[data-account-avatar]');
+      avatar.textContent = initials;
+      avatar.classList.toggle('account-sidebar__avatar--owner', !!user.isOwner);
+      document.querySelector('[data-account-name]').textContent = user.name || user.email;
+      document.querySelector('[data-account-email]').textContent = user.email;
+      var badge = document.querySelector('[data-account-badge]');
+      badge.innerHTML = user.isOwner
+        ? '<span data-i18n="account.badge.owner">⭐ Owner</span>'
+        : '<span data-i18n="account.badge.member">Member</span>';
+
+      // Profile stats
+      document.querySelector('[data-account-stat-name]').textContent = user.name || '—';
+      document.querySelector('[data-account-stat-email]').textContent = user.email;
+      var since = new Date(user.createdAt);
+      document.querySelector('[data-account-stat-since]').textContent =
+        since.toLocaleDateString(lang() === 'nl' ? 'nl-NL' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+
+      // Grading status
+      var statusEl = document.querySelector('[data-account-grading-status]');
+      var planEl = document.querySelector('[data-account-grading-plan]');
+      var renewsEl = document.querySelector('[data-account-grading-renews]');
+      var subscribeBtn = document.querySelector('[data-account-subscribe]');
+
+      if (user.grading && user.grading.active) {
+        statusEl.classList.remove('grading-status--inactive');
+        statusEl.innerHTML = '<span data-i18n="account.grading.active">Active</span>';
+        var planKey = 'account.grading.plan.' + user.grading.plan;
+        planEl.setAttribute('data-i18n', planKey);
+        if (user.grading.renewsAt) {
+          var d = new Date(user.grading.renewsAt);
+          var label = lang() === 'nl' ? 'Vernieuwt / eindigt op' : 'Renews / ends on';
+          renewsEl.textContent = label + ': ' + d.toLocaleDateString(lang() === 'nl' ? 'nl-NL' : 'en-GB');
+        } else {
+          renewsEl.textContent = '';
+        }
+        subscribeBtn.hidden = (user.grading.plan === 'paid' || user.isOwner);
+      } else {
+        statusEl.classList.add('grading-status--inactive');
+        statusEl.innerHTML = '<span data-i18n="account.grading.inactive">Inactive</span>';
+        planEl.setAttribute('data-i18n', 'account.grading.plan.none');
+        renewsEl.textContent = '';
+        subscribeBtn.hidden = false;
+      }
+
+      // Spend
+      var euros = (user.spendCents || 0) / 100;
+      document.querySelector('[data-account-spend]').textContent =
+        (lang() === 'nl' ? '€' + euros.toFixed(2).replace('.', ',') : '€' + euros.toFixed(2));
+      var pct = Math.min(100, (euros / 100) * 100);
+      document.querySelector('[data-account-spend-bar]').style.width = pct + '%';
+
+      reRunI18n();
+    }
+
+    // Subscribe button
+    var subscribeBtn = document.querySelector('[data-account-subscribe]');
+    if (subscribeBtn) {
+      subscribeBtn.addEventListener('click', function () {
+        if (!window.FunkymonAuth) return;
+        var r = window.FunkymonAuth.subscribeToGrading();
+        if (r.ok) { render(); }
+      });
+    }
+
+    // Simulate purchase
+    var simBtn = document.querySelector('[data-account-simulate]');
+    if (simBtn) {
+      simBtn.addEventListener('click', function () {
+        if (!window.FunkymonAuth) return;
+        window.FunkymonAuth.recordPurchase(25);
+        render();
+      });
+    }
+
+    // Logout
+    var logoutLink = document.querySelector('[data-account-logout]');
+    if (logoutLink) {
+      logoutLink.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (window.FunkymonAuth) window.FunkymonAuth.logout();
+        window.location.href = 'index.html';
+      });
+    }
+
+    render();
+    window.addEventListener('funkymon:auth-changed', render);
+  });
+</script>
+</body>
+</html>

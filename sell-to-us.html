@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We buy from you — Funkymon</title>
+<meta name="description" content="Sell your Pokémon cards or Funko Pops to Funkymon. Upload photos and get an indicative offer within 24 hours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Pacifico&family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/funkymon.css">
+<link rel="icon" type="image/png" href="public/logo/funkymon-logo.png">
+</head>
+<body data-page="sell">
+
+<div data-funkymon-shell></div>
+
+<section class="pagehero">
+  <div class="container">
+    <div class="pagehero__inner">
+      <span class="pagehero__eyebrow" data-i18n="sell.eyebrow">We buy from you</span>
+      <h1 class="pagehero__title" data-i18n="sell.title">Sell your collectibles to Funkymon</h1>
+      <p class="pagehero__lead" data-i18n="sell.lead">Got Pokémon cards (English or Japanese) or Funko Pops you no longer love? Send us photos and we will get back to you with an indicative offer within 24 hours. Ship it in (shipping at your cost) and the final exact offer is yours.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:3rem;">
+  <div class="container">
+
+    <header class="section__head" style="margin-bottom:1.5rem;">
+      <div>
+        <p class="section__eyebrow" data-i18n="sell.steps.eyebrow">How it works</p>
+        <h2 class="section__title" data-i18n="sell.steps.title">Four steps to a fair offer</h2>
+      </div>
+    </header>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step__num">1</div>
+        <h3 data-i18n="sell.step.1.title">Upload photos</h3>
+        <p data-i18n="sell.step.1.body">Front and back, on a flat surface, in good light. Add the card name or set if you know them.</p>
+      </div>
+      <div class="step">
+        <div class="step__num">2</div>
+        <h3 data-i18n="sell.step.2.title">Get an indicative offer</h3>
+        <p data-i18n="sell.step.2.body">Within 24 hours we send a price check (current market value), a condition read, and our offer for that condition.</p>
+      </div>
+      <div class="step">
+        <div class="step__num">3</div>
+        <h3 data-i18n="sell.step.3.title">Ship it in</h3>
+        <p data-i18n="sell.step.3.body">Pack everything carefully (top-loader + sleeve recommended) and ship it to us. Shipping is at your own cost — we recommend a tracked label.</p>
+      </div>
+      <div class="step">
+        <div class="step__num">4</div>
+        <h3 data-i18n="sell.step.4.title">Receive the exact amount</h3>
+        <p data-i18n="sell.step.4.body">After hands-on inspection we confirm the final offer. Approve it and we pay out the same day via bank transfer or Funkymon credit.</p>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <header class="section__head" style="margin-top:1rem;">
+      <div>
+        <p class="section__eyebrow" data-i18n="sell.form.eyebrow">Start now</p>
+        <h2 class="section__title" data-i18n="sell.form.title">Send us your photos</h2>
+        <p style="color: var(--c-muted); margin: .5rem 0 0;" data-i18n="sell.form.intro">Upload the front and back of the item, fill in a few details, and we will reply within 24 hours.</p>
+      </div>
+    </header>
+
+    <form class="buyback-form" onsubmit="event.preventDefault(); document.getElementById('sellSuccess').hidden = false; this.reset(); document.querySelectorAll('.buyback-form .upload-tile').forEach(function(t){ t.classList.remove('has-image'); t.querySelector('.upload-tile__inner').hidden=false; var img=t.querySelector('img'); if(img) img.remove(); });">
+      <div class="buyback-form__grid">
+
+        <label class="upload-tile">
+          <span class="upload-tile__inner" style="display:flex; flex-direction:column; align-items:center;">
+            <span class="upload-tile__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </span>
+            <span class="upload-tile__label" data-i18n="sell.form.upload.front">Front photo</span>
+            <span class="upload-tile__hint" data-i18n="sell.form.upload.hint">JPG or PNG · max 8 MB</span>
+          </span>
+          <input type="file" accept="image/*" data-buyback-file>
+        </label>
+
+        <label class="upload-tile">
+          <span class="upload-tile__inner" style="display:flex; flex-direction:column; align-items:center;">
+            <span class="upload-tile__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </span>
+            <span class="upload-tile__label" data-i18n="sell.form.upload.back">Back photo</span>
+            <span class="upload-tile__hint" data-i18n="sell.form.upload.hint">JPG or PNG · max 8 MB</span>
+          </span>
+          <input type="file" accept="image/*" data-buyback-file>
+        </label>
+
+      </div>
+
+      <label class="field">
+        <span class="field__label" data-i18n="sell.form.field.name">Item name</span>
+        <input type="text" data-i18n-placeholder="sell.form.field.name" placeholder="e.g. Charizard ex 199/197">
+      </label>
+
+      <div class="buyback-form__grid">
+        <label class="field" style="margin-bottom: 0;">
+          <span class="field__label" data-i18n="sell.form.field.set">Set / series</span>
+          <input type="text" placeholder="Scarlet & Violet 151">
+        </label>
+        <label class="field" style="margin-bottom: 0;">
+          <span class="field__label" data-i18n="sell.form.field.cond">Your condition guess</span>
+          <select>
+            <option data-i18n="sell.form.field.cond.opt.mint">Mint</option>
+            <option data-i18n="sell.form.field.cond.opt.nm" selected>Near Mint</option>
+            <option data-i18n="sell.form.field.cond.opt.ex">Excellent</option>
+            <option data-i18n="sell.form.field.cond.opt.gd">Good</option>
+            <option data-i18n="sell.form.field.cond.opt.pl">Played</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="field" style="margin-top:1rem;">
+        <span class="field__label" data-i18n="sell.form.field.email">Your email</span>
+        <input type="email" required placeholder="you@example.com">
+      </label>
+
+      <label class="field">
+        <span class="field__label" data-i18n="sell.form.field.notes">Notes (optional)</span>
+        <textarea placeholder=""></textarea>
+      </label>
+
+      <div id="sellSuccess" class="notice" hidden style="margin-bottom: 1rem;">
+        <strong>✓</strong> <span data-i18n="sell.form.success">Thanks — we received your request. You'll get an answer within 24 hours.</span>
+      </div>
+
+      <button type="submit" class="btn btn--accent btn--lg" data-i18n="sell.form.cta">Request indicative offer</button>
+    </form>
+
+    <!-- Example offer -->
+    <header class="section__head" style="margin-top: 1rem;">
+      <div>
+        <p class="section__eyebrow" data-i18n="sell.example.eyebrow">Example offer</p>
+        <h2 class="section__title" data-i18n="sell.example.title">What an offer looks like</h2>
+        <p style="color: var(--c-muted); margin: .5rem 0 0;" data-i18n="sell.example.body">Every offer is fully itemised so you know exactly how we arrived at the number.</p>
+      </div>
+    </header>
+
+    <div class="offer-card">
+      <h2 data-i18n="sell.offer.title">Charizard ex 199/197 — Indicative offer</h2>
+      <div class="offer-card__rows">
+        <div class="offer-card__row">
+          <span data-i18n="sell.offer.market">NM price (TCGplayer · USD)</span>
+          <strong>$130.00</strong>
+        </div>
+        <div class="offer-card__row">
+          <span data-i18n="sell.offer.convert">Converted to EUR (current exchange rate)</span>
+          <strong>€120,00</strong>
+        </div>
+        <div class="offer-card__row">
+          <span data-i18n="sell.offer.percent">We pay approximately 70% of the EUR value</span>
+          <strong>× 0,70</strong>
+        </div>
+        <div class="offer-card__row offer-card__row--highlight">
+          <span data-i18n="sell.offer.our">Our indicative offer</span>
+          <strong>€84,00</strong>
+        </div>
+      </div>
+      <p class="offer-card__note" data-i18n="sell.offer.note">This is an estimate based on photos. The final offer is confirmed after hands-on inspection.</p>
+    </div>
+
+  </div>
+</section>
+
+<script src="assets/js/auth.js" defer></script>
+<script src="assets/js/layout.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+
+<script defer>
+  /* Buyback photo uploads — click + drag-and-drop. */
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-buyback-file]').forEach(function (input) {
+      const tile = input.closest('.upload-tile');
+      if (!tile) return;
+
+      function showImage(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const url = URL.createObjectURL(file);
+        // Hide the icon/label overlay
+        const inner = tile.querySelector('.upload-tile__inner');
+        if (inner) inner.hidden = true;
+        // Remove any old preview img
+        const old = tile.querySelector('img');
+        if (old) old.remove();
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = '';
+        tile.appendChild(img);
+        tile.classList.add('has-image');
+      }
+
+      input.addEventListener('change', function () {
+        if (input.files && input.files[0]) showImage(input.files[0]);
+      });
+
+      tile.addEventListener('dragover', function (e) {
+        e.preventDefault();
+        tile.classList.add('is-dragover');
+      });
+      tile.addEventListener('dragleave', function () {
+        tile.classList.remove('is-dragover');
+      });
+      tile.addEventListener('drop', function (e) {
+        e.preventDefault();
+        tile.classList.remove('is-dragover');
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (!file) return;
+        // Reflect into the input so the form has the file too
+        try {
+          const dt = new DataTransfer();
+          dt.items.add(file);
+          input.files = dt.files;
+        } catch (err) { /* older browsers — skip */ }
+        showImage(file);
+      });
+    });
+  });
+</script>
+</body>
+</html>

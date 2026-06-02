@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokémon Sealed — Funkymon</title>
+<meta name="description" content="Pokémon sealed product: booster boxes, elite trainer boxes, booster bundles. From official distribution.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Pacifico&family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/funkymon.css">
+<link rel="icon" type="image/png" href="public/logo/funkymon-logo.png">
+</head>
+<body data-page="pokemon">
+
+<div data-funkymon-shell></div>
+
+<section class="pagehero">
+  <div class="container">
+    <div class="pagehero__inner">
+      <span class="pagehero__eyebrow" data-i18n="listing.sealed.eyebrow">Pokémon · Sealed</span>
+      <h1 class="pagehero__title" data-i18n="listing.sealed.title">Pokémon Sealed Product</h1>
+      <p class="pagehero__lead" data-i18n="listing.sealed.lead">Booster Boxes, Elite Trainer Boxes, Booster Bundles and tins — straight from official distribution, hand-checked before shipping.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:2rem;">
+  <div class="container">
+
+    <div class="listing-toolbar">
+      <div class="listing-toolbar__group">
+        <span class="listing-toolbar__label" data-i18n="listing.toolbar.filter">Filter</span>
+        <select>
+          <option data-i18n="listing.filter.set">All sets</option>
+          <option>Scarlet & Violet — 151</option>
+          <option>Paldea Evolved</option>
+          <option>Obsidian Flames</option>
+          <option>Paradox Rift</option>
+        </select>
+        <select>
+          <option data-i18n="listing.filter.lang">Any language</option>
+          <option>English</option>
+          <option>Dutch</option>
+          <option>Japanese</option>
+        </select>
+      </div>
+      <div class="listing-toolbar__spacer"></div>
+      <div class="listing-toolbar__group">
+        <span class="listing-toolbar__label" data-i18n="listing.toolbar.sort">Sort by</span>
+        <select>
+          <option data-i18n="listing.sort.new">Newest first</option>
+          <option data-i18n="listing.sort.priceAsc">Price: low to high</option>
+          <option data-i18n="listing.sort.priceDesc">Price: high to low</option>
+          <option data-i18n="listing.sort.popular">Most popular</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="listing-empty">
+      <h3 data-i18n="listing.empty.title">Catalog coming online soon</h3>
+      <p data-i18n="listing.empty.body">We're wiring this category up to live inventory. Drop your email below and we'll ping you the moment it goes live.</p>
+      <form class="newsletter__form" style="margin: 1rem auto 0; max-width: 360px;" onsubmit="event.preventDefault(); alert('Thanks — we’ll let you know.')">
+        <input type="email" required data-i18n-placeholder="newsletter.placeholder" placeholder="you@example.com">
+        <button type="submit" class="btn btn--accent" data-i18n="newsletter.cta">Subscribe</button>
+      </form>
+    </div>
+
+    <div class="listing-grid" style="margin-top: 3rem;">
+      <article class="listing-card listing-card--skeleton">
+        <div class="listing-card__img">⚡</div>
+        <div class="listing-card__body"><span class="listing-card__hint" data-i18n="listing.skeleton.hint">Live product here</span></div>
+      </article>
+      <article class="listing-card listing-card--skeleton">
+        <div class="listing-card__img">★</div>
+        <div class="listing-card__body"><span class="listing-card__hint" data-i18n="listing.skeleton.hint">Live product here</span></div>
+      </article>
+      <article class="listing-card listing-card--skeleton">
+        <div class="listing-card__img">📦</div>
+        <div class="listing-card__body"><span class="listing-card__hint" data-i18n="listing.skeleton.hint">Live product here</span></div>
+      </article>
+      <article class="listing-card listing-card--skeleton">
+        <div class="listing-card__img">◆</div>
+        <div class="listing-card__body"><span class="listing-card__hint" data-i18n="listing.skeleton.hint">Live product here</span></div>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<script src="assets/js/auth.js" defer></script>
+<script src="assets/js/layout.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+</body>
+</html>
